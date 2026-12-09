@@ -1,6 +1,37 @@
 ```
 bash -c "$(curl -fsSL https://ghfast.top/https://github.com/kevin010717/workspace/blob/main/script/termux.sh )"
 ```
+
+```
+url="https://raw.githubusercontent.com/kevin010717/workspace/main/script/termux.sh"
+
+for proxy in \
+    "" \
+    "https://ghfast.top/" \
+    "https://gh-proxy.com/" \
+    "https://ghproxy.net/"
+do
+    echo "正在尝试：${proxy:-GitHub 官方直连}"
+
+    if curl -fSL \
+        --connect-timeout 5 \
+        --max-time 15 \
+        "${proxy}${url}" \
+        -o termux.sh.tmp &&
+        grep -q '^#!.*bash' termux.sh.tmp &&
+        bash -n termux.sh.tmp
+    then
+        mv termux.sh.tmp termux.sh
+        echo "下载成功"
+        bash termux.sh
+        break
+    fi
+
+    rm -f termux.sh.tmp
+    echo "当前线路失败，切换下一条..."
+done
+```
+
 * [x] github page
 * [x] 合并ubuntu-install和termux-install
 * [x] chatgpt on vercel
