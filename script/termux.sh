@@ -71,8 +71,9 @@ update() {
     sudo iptables -A INPUT -p tcp --dport 6080 -j ACCEPT # for novnc
     sh -c "$(curl -fsSL https://install.ohmyz.sh/)"
     git config --global user.email "k511153362@gmail.com" && git config --global user.name "kevin010717" && gh auth login
-    git clone https://github.com/LazyVim/starter ~/.config/nvim && nvim
     source ~/.zshrc
+    git clone https://github.com/LazyVim/starter ~/.config/nvim
+    # nvim
     ;;
   esac
 
