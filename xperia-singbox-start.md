@@ -9,7 +9,8 @@ su -c "/data/adb/modules/netproxy/scripts/cli mode rule"
 su -c "/data/adb/modules/netproxy/scripts/cli api groups"
 su -c "/data/adb/modules/netproxy/scripts/cli node list"
 
-'''bash
+```
+```bash
   URL='https://30e9533d6d5c2e91c98c9b9e31cd9086.alicdn.sbs/alicdn.com/1729753854'
 
   su -c "/data/adb/modules/netproxy/scripts/cli service stop"
@@ -21,4 +22,5 @@ su -c "/data/adb/modules/netproxy/scripts/cli node list"
   su -c "/data/adb/modules/netproxy/scripts/cli mode rule"
   su -c "/data/adb/modules/netproxy/scripts/cli api groups"
   su -c "/data/adb/modules/netproxy/scripts/cli node list"
-'''
+```
+```
