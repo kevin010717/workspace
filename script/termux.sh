@@ -56,7 +56,10 @@ update() {
     pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple && pip install youtube-dl yt-dlp you-get PySocks lolcat bpython tldr
     npm config set registry https://registry.npmmirror.com && npm i docsify-cli mapscii cordova -g
     echo "type openssh passwd:" && passwd
+    git config --global user.email "k511153362@gmail.com" && git config --global user.name "kevin010717" && gh auth login
+    git clone https://github.com/LazyVim/starter ~/.config/nvim
     git clone https://github.com/kevin010717/workspace.git ~/.workspace
+    sh -c "$(curl -fsSL https://install.ohmyz.sh/)"
     cp -rf ~/.workspace/.config/ ~/
     cp -f ~/.workspace/.config/.termux/termux.properties ~/.termux/termux.properties && termux-reload-settings
     mv ~/.zshrc ~/.zshrc.bak
@@ -64,16 +67,13 @@ update() {
     ln -s "$HOME/.workspace/doraemon.sh" "$HOME/.doraemon.sh"
     ln -s "$HOME/.workspace/.config/.termux" "$HOME/.termux"
     cp -rf ~/.workspace/script/fortunes/data/* $PREFIX/share/games/fortunes/
+    source ~/.zshrc
+    # nvim
     # ssh -p 8022 u0_a314@192.168.1.58
     source $PREFIX/etc/profile.d/start-services.sh
     sv-enable sshd
     sv up sshd
     sudo iptables -A INPUT -p tcp --dport 6080 -j ACCEPT # for novnc
-    sh -c "$(curl -fsSL https://install.ohmyz.sh/)"
-    git config --global user.email "k511153362@gmail.com" && git config --global user.name "kevin010717" && gh auth login
-    source ~/.zshrc
-    git clone https://github.com/LazyVim/starter ~/.config/nvim
-    # nvim
     ;;
   esac
 
